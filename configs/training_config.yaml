@@ -1,0 +1,42 @@
+# Data Configuration
+data:
+  data_root: "../In_workspace/data/PAD/LivDet2009" 
+  processed_data_root: "processed_data"
+  image_size: 512
+  batch_size: 4  
+  num_workers: 2
+  pin_memory: true  
+  persistent_workers: true  
+
+# Model Configuration
+model:
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-6
+  time_dim: 128
+  gradient_clip_val: 1.0  
+
+# Training Configuration
+training:
+  num_epochs: 40
+  save_interval: 10
+  log_interval: 50  
+  use_wandb: false  
+  accumulate_grad_batches: 1  
+  precision: 16  
+
+# Generation Configuration
+generation:
+  num_steps: 50
+  num_samples: 16
+
+# Paths
+paths:
+  model_save_path: "models"
+  output_path: "output"
+  log_path: "logs"
+
+hardware:
+  device: "cuda"  
+  mixed_precision: true  
+  deterministic: false  
+  benchmark: true 
